@@ -64,7 +64,7 @@ Date:   Mon Nov 16 18:02:31 2026 -0600
  30 files changed, 3882 insertions(+), 88 deletions(-)
 
 commit 6d549fbafdd65f4c6c44e58d4646d6a37cd0fb7e
-Author: ÔÇ£Brandon_Uriel_CalixtoÔÇØ <ÔÇ£brandonurielcalixtog@gmail.comÔÇØ>
+Author: ÔÇ£Oscar_Daniel_MendozaÔÇØ <ÔÇ£danyboy.oscarin11@gmail.comÔÇØ>
 Date:   Tue Sep 29 19:29:01 2026 -0600
 
     feat: agregar fuentes de datos CSV y excel

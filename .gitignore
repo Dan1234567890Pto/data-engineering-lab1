@@ -49,3 +49,7 @@ airflow/logs/
 .DS_Store
 Thumbs.db
 images/
+
+
+*.zip
+pgadmin4_backup.db
