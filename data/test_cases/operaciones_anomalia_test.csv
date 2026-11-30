@@ -1,0 +1,3 @@
+﻿id_operacion,fecha,id_cliente,id_producto,cantidad,precio_unitario,descuento_pct,ingreso_neto,costo_directo,canal,dispositivo,id_campana
+99901,2026-11-30,1,1,25,100.00,0.40,1500.00,1200.00,web,mobile,CAMP01
+99902,fecha-mala,99999,1,-5,100.00,0.10,500.00,300.00,web,mobile,CAMP01
