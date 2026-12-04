@@ -53,3 +53,18 @@ images/
 
 *.zip
 pgadmin4_backup.db
+
+# Paquetes compilados / wheels
+*.whl
+**/wheels/
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Archivos generados por dbt
+**/target/
+**/dbt_packages/
+**/logs/
+
+ejemplo_profe/
