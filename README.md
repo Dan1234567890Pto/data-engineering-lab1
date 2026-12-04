@@ -1,3 +1,7 @@
+# data-engineering-lab1
+
+This repository contain the laboratory of the class Bussines Inteligence
+
 # Pipeline de Extracción, Preparación y Calidad CSV — Caso 16: Motor Repuestos
 
 Proyecto de Ingeniería de Datos que implementa un pipeline reproducible de extracción, validación estructural, inyección de metadatos de origen y control de calidad con Pandas para las cinco fuentes CSV de **Motor Repuestos**.
