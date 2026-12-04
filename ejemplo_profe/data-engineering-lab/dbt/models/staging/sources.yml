@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Datos de ventas cargados por el pipeline Python."
+    schema: raw
+    tables:
+      - name: ventas
+        description: "Lineas de venta clasificadas como APTO."

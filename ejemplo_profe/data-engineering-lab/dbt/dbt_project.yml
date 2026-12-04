@@ -1,0 +1,12 @@
+name: "data_engineering_lab"
+version: "1.0.0"
+config-version: 2
+
+profile: "data_engineering_lab"
+
+model-paths: ["models"]
+
+models:
+  data_engineering_lab:
+    staging:
+      +materialized: view

@@ -1,0 +1,65 @@
+services:
+  sqlserver-source:
+    image: mcr.microsoft.com/mssql/server:2025-CU8-ubuntu-24.04
+    container_name: de-sqlserver-source
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SQLSERVER_PASSWORD}
+      MSSQL_PID: "Developer"
+    ports:
+      - "1456:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - data-engineering-net
+
+  postgres-warehouse:
+    image: postgres:16-bookworm
+    container_name: de-postgres-warehouse
+    environment:
+      POSTGRES_DB: ${POSTGRES_DATABASE}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DATABASE}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - data-engineering-net
+
+  pgadmin:
+    image: dpage/pgadmin4:6.17
+    container_name: de-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "8080:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    networks:
+      - data-engineering-net
+
+  dbt:
+    build:
+      context: ./dbt
+      dockerfile: Dockerfile
+    working_dir: /app
+    environment:
+      POSTGRES_DATABASE: ${POSTGRES_DATABASE}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./dbt:/app
+    networks:
+      - data-engineering-net
+
+volumes:
+  sqlserver-data:
+  postgres-data:
+  pgadmin-data:
+
+networks:
+  data-engineering-net:
+    driver: bridge
